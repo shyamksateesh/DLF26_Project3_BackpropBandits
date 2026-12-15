@@ -1,10 +1,9 @@
 # NOTES — literature and method in plain language
 
 Status: Phase 1 literature pass (2026-12-07). The notes on the three core papers are based on
-the full text of their arXiv HTML versions. **Venues are not yet verified.** None of the arXiv pages lists a venue,
-and DBLP blocked automated lookup. Before the report cites any venue, check it on OpenReview. Not
-yet confirmed: Nanda et al. and Omnigrok appeared at ICLR 2023, and Power et al. at an
-ICLR 2022 workshop. Until then, cite the arXiv versions below.
+the full text of their arXiv HTML versions. Venues were checked on
+the ICLR website: Nanda et al. and Omnigrok appeared at ICLR 2023, Kumar et al. at ICLR 2024 and
+Prieto et al. at ICLR 2025. Power et al. is cited as an arXiv preprint.
 
 ---
 

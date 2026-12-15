@@ -32,7 +32,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from src.evaluate import offline_onset, online_onset, summarise_events
+from src.evaluate import first_crossing, offline_onset, online_onset, summarise_events
 from src.utils import FIGURES_DIR, RESULTS_DIR, get_logger, load_yaml
 
 log = get_logger()
@@ -254,11 +254,25 @@ def determinism_table(runs: pd.DataFrame) -> pd.DataFrame:
     between = base[base.seed.isin([0, 1, 2])]
     rows = []
     for label, g in [("same seed, 3 re-runs", within), ("3 different seeds", between)]:
+        # First crossing of 95% as well: a run that ends inside a spike gets a very late
+        # sustained t_grok, which would look like run-to-run noise when it is not.
+        first = _first_val_crossing(g)
         rows.append({"comparison": label, "n_runs": len(g), "n_grokked": int(g.grokked.sum()),
                      "t_grok_values": ", ".join(f"{v:.0f}" for v in g.t_grok.dropna()),
                      "t_grok_mean": g.t_grok.mean(), "t_grok_std": g.t_grok.std(ddof=1),
-                     "t_grok_range": g.t_grok.max() - g.t_grok.min()})
+                     "t_grok_range": g.t_grok.max() - g.t_grok.min(),
+                     "first_95_values": ", ".join(f"{v:.0f}" for v in first.dropna()),
+                     "first_95_std": first.std(ddof=1)})
     return pd.DataFrame(rows)
+
+
+def _first_val_crossing(frame: pd.DataFrame, threshold: float = 0.95) -> pd.Series:
+    """First step at which raw validation accuracy reaches the threshold, not required to stay."""
+    steps = []
+    for run_dir in frame.run_dir:
+        m = load_metrics(run_dir)
+        steps.append(first_crossing(m.step, m.val_acc, threshold))
+    return pd.to_numeric(pd.Series(steps, index=frame.index, dtype=object), errors="coerce")
 
 
 def split_control_table(runs: pd.DataFrame) -> pd.DataFrame:
@@ -455,7 +469,7 @@ def fig5_prediction(leads: pd.DataFrame, figures_dir: Path) -> None:
             ax.set_ylabel("actual grokking step")
     axes[0, 0].legend(fontsize=7)
     fig.suptitle("Does a measure's onset predict the grokking step? "
-                 "(points below the dashed line: onset came first)", fontsize=9)
+                 "(points above the dashed line: onset came first)", fontsize=9)
     fig.tight_layout()
     _save(fig, "fig5_prediction", figures_dir)
 
@@ -532,7 +546,12 @@ def fig8_controls(runs: pd.DataFrame, figures_dir: Path) -> None:
     if not det.empty:
         between = base[base.seed.isin([0, 1, 2])]
         for x, (g, marker) in enumerate([(det, "o"), (between, "s")]):
-            ax2.scatter([x] * len(g), g.t_grok, marker=marker, color="black", s=30)
+            ax2.scatter([x] * len(g), g.t_grok, marker=marker, color="black", s=30,
+                        label="grokking step (sustained)" if x == 0 else None)
+            ax2.scatter([x + 0.15] * len(g), _first_val_crossing(g), marker=marker, s=30,
+                        facecolors="none", edgecolors="black",
+                        label="first crossing of 95%" if x == 0 else None)
+        ax2.legend(fontsize=7, loc="upper right")
         ax2.set_xticks([0, 1], ["seed 0, re-run 3×", "seeds 0, 1, 2"])
         ax2.set_xlim(-0.6, 1.6)
         ax2.set_ylabel("grokking step")

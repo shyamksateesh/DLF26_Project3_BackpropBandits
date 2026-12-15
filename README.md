@@ -76,6 +76,11 @@ Every stage is resumable. Re-running the same command skips runs that are comple
 | `figures/fig9_width` | delay vs model width | ablation + main |
 | `figures/tables/*.md, *.tex` | regularisers, train_fraction, width, leads, prediction, split_control, determinism | as above |
 
+**Report.** The figures in `report/report.pdf` come from `python -m report.make_figures`, which reads
+the same saved runs. `python -m report.mirror_check` (about 2 minutes) retrains the random-split
+control for 2,000 steps, scores validation pairs with and without a mirror image in the training
+set separately, and writes `results/mirror_check.csv`.
+
 `notebooks/walkthrough.ipynb` loads the saved results and rebuilds every figure in report order
 without training anything. It is generated from `notebooks/make_walkthrough.py`.
 
@@ -146,6 +151,7 @@ notebooks/    walkthrough.ipynb (+ the script that builds it)
 results/runs/<block>/<variant>/seed<S>/   config.yaml, metrics.csv, summary.json per run
 figures/      generated figures (PNG 200 dpi + PDF) and tables (Markdown + LaTeX)
 pilot/        Phase 1 throwaway pilot script and logs; Phase 3 verification runs
+report/       report.pdf and its LaTeX source, the script for its figures, and the mirror-pair check
 NOTES.md      literature, method in plain language, deviations
 PROPOSAL.md   pre-registered design, amendments, open decisions
 RUNBOOK.md    exact commands, in order, with timings
@@ -166,4 +172,11 @@ Claude Code was used to aid us in building the code and documentation for this p
   arXiv:2501.04697, 2025.
 - Thilak et al. *The Slingshot Mechanism.* arXiv:2206.04817, 2022.
 
-Venues still need to be verified on OpenReview; see NOTES.md.
+- Kumar, Bordelon, Gershman, Pehlevan. *Grokking as the Transition from Lazy to Rich Training
+  Dynamics.* arXiv:2310.06110, 2023.
+- Loshchilov, Hutter. *Decoupled Weight Decay Regularization.* arXiv:1711.05101, 2017.
+- Hurley, Rickard. *Comparing Measures of Sparsity.* IEEE Transactions on Information Theory
+  55(10), 2009.
+
+Nanda et al. and Omnigrok appeared at ICLR 2023, Kumar et al. at ICLR 2024, Prieto et al. at ICLR
+2025, and Loshchilov and Hutter at ICLR 2019.
