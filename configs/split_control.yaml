@@ -1,0 +1,10 @@
+# Stage "controls": split comparability. Baseline cell, but with Power/Nanda's split
+# (each ordered pair assigned independently, so (a,b) and (b,a) may be separated).
+# Compare against regularizers/wd_1.0 seeds 0-2 to measure what our stricter split costs.
+block: split_control
+stage: controls
+description: Baseline with random ordered-pair split (Power/Nanda protocol), 3 seeds.
+seeds: [0, 1, 2]
+common: {}
+variants:
+  - {name: random_ordered, override: {task: {split_mode: random_ordered}}}

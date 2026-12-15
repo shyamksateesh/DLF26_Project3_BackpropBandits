@@ -1,0 +1,11 @@
+# Stage "extended" (contingency budget, not part of "all"): does the unregularised model
+# eventually grok given 5x the budget, as Power et al.'s Figure 1 suggests, or does it
+# stall in softmax collapse? ~43 min per run.
+block: long_none
+stage: extended
+description: No regulariser, 150k steps, 3 seeds.
+seeds: [0, 1, 2]
+common:
+  train: {steps: 150000, checkpoint_every: 5000, log_every: 5000}
+variants:
+  - {name: none_150k, override: {regularizer: {type: none, strength: 0}}}

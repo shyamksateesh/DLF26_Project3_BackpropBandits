@@ -1,0 +1,41 @@
+# Baseline configuration: the single source of truth for every default.
+# Every other config in configs/ is a set of overrides applied on top of this file.
+# A key that is not present here is rejected as a typo (see utils.validate_config).
+
+name: baseline          # human-readable label; set per run by experiments.py
+seed: 0                 # seeds model init, data split, and dropout masks
+repeat: 0               # re-run index for the MPS determinism control; does not change training
+
+task:
+  modulus: 97           # p: answers are (a + b) mod p
+  train_frac: 0.5       # fraction of pairs used for training
+  split_mode: unordered # unordered: (a,b) and (b,a) share a side | random_ordered: Power/Nanda split
+  val_share_of_heldout: 0.5  # held-out pairs split between validation (grok step) and test
+
+model:
+  n_layers: 2
+  d_model: 64
+  n_heads: 4
+  d_mlp: 256
+
+regularizer:
+  type: weight_decay    # weight_decay | dropout | label_smoothing | norm_constraint | none
+  strength: 1.0         # lambda | dropout p | smoothing eps | norm ratio alpha | 0 for none
+
+optim:
+  lr: 1.0e-3
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-8
+
+train:
+  steps: 30000          # identical budget for every arm
+  eval_every: 50        # grokking-step resolution and progress-measure cadence
+  checkpoint_every: 2000
+  log_every: 1000       # stdout progress line cadence
+
+metrics:
+  grok_threshold: 0.95  # validation accuracy that defines the grokking step
+  mem_threshold: 0.99   # train accuracy that defines the memorisation step
+
+device: auto            # auto | cuda | mps | cpu

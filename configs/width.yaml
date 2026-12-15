@@ -1,0 +1,11 @@
+# Stage "ablation": model width. d_mlp = 4 * d_model throughout.
+# d=64 is not repeated here: it is the regularizers/wd_1.0 cell.
+# d=128 (~4.2e5 params) matches Power et al.'s width.
+block: width
+stage: ablation
+description: Width ablation at weight decay 1.0, 50% data; d=64 shared with regularizers/wd_1.0.
+seeds: [0, 1, 2]
+common: {}
+variants:
+  - {name: d_32,  override: {model: {d_model: 32,  d_mlp: 128}}}
+  - {name: d_128, override: {model: {d_model: 128, d_mlp: 512}}}

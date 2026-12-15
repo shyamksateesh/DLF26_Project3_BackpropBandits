@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Onset as a predictor of the grokking step}
+\label{tab:prediction}
+\begin{tabular}{llrrrrrr}
+\toprule
+measure & version & n & spearman_rho & rho_ci_lo & rho_ci_hi & loco_mae & loco_rel_mae \\
+\midrule
+fourier_gini & offline & 20 & 0.841000 & 0.542000 & 0.963000 & 3385.685000 & 0.829000 \\
+fourier_gini & online & 1 & -- & -- & -- & -- & -- \\
+train_margin & offline & 20 & -0.738000 & -0.899000 & -0.338000 & 7194.814000 & 2.244000 \\
+train_margin & online & 0 & -- & -- & -- & -- & -- \\
+weight_norm & offline & 20 & -0.724000 & -0.878000 & -0.342000 & 8209.955000 & 2.608000 \\
+weight_norm & online & 2 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

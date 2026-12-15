@@ -1,0 +1,23 @@
+# Stage "main": the headline comparison. 13 configs x 5 seeds = 65 runs.
+# Everything except the regulariser is held fixed (architecture, data split per seed,
+# optimiser, lr, 30k-step budget). The wd_1.0 cell IS the baseline reproduction.
+# Strength grids were pre-registered in PROPOSAL.md.
+block: regularizers
+stage: main
+description: Matched regulariser comparison (baseline = wd_1.0).
+seeds: [0, 1, 2, 3, 4]
+common: {}
+variants:
+  - {name: wd_0.3,  override: {regularizer: {type: weight_decay, strength: 0.3}}}
+  - {name: wd_1.0,  override: {regularizer: {type: weight_decay, strength: 1.0}}}
+  - {name: wd_3.0,  override: {regularizer: {type: weight_decay, strength: 3.0}}}
+  - {name: dropout_0.1, override: {regularizer: {type: dropout, strength: 0.1}}}
+  - {name: dropout_0.3, override: {regularizer: {type: dropout, strength: 0.3}}}
+  - {name: dropout_0.5, override: {regularizer: {type: dropout, strength: 0.5}}}
+  - {name: ls_0.05, override: {regularizer: {type: label_smoothing, strength: 0.05}}}
+  - {name: ls_0.1,  override: {regularizer: {type: label_smoothing, strength: 0.1}}}
+  - {name: ls_0.2,  override: {regularizer: {type: label_smoothing, strength: 0.2}}}
+  - {name: norm_0.3, override: {regularizer: {type: norm_constraint, strength: 0.3}}}
+  - {name: norm_0.5, override: {regularizer: {type: norm_constraint, strength: 0.5}}}
+  - {name: norm_0.8, override: {regularizer: {type: norm_constraint, strength: 0.8}}}
+  - {name: none,    override: {regularizer: {type: none, strength: 0}}}

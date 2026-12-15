@@ -1,0 +1,14 @@
+# Stage "ablation": controlled sweep of training-set size under the baseline regulariser.
+# 0.5 is not repeated here: it is the regularizers/wd_1.0 cell (same config, same seeds).
+# 0.2 (and probably 0.3) are the deliberate "too little data" failure probe.
+block: train_fraction
+stage: ablation
+description: Train-fraction sweep at weight decay 1.0; 0.5 shared with regularizers/wd_1.0.
+seeds: [0, 1, 2, 3, 4]
+common: {}
+variants:
+  - {name: frac_0.2, override: {task: {train_frac: 0.2}}}
+  - {name: frac_0.3, override: {task: {train_frac: 0.3}}}
+  - {name: frac_0.4, override: {task: {train_frac: 0.4}}}
+  - {name: frac_0.6, override: {task: {train_frac: 0.6}}}
+  - {name: frac_0.7, override: {task: {train_frac: 0.7}}}

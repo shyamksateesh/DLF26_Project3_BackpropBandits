@@ -1,0 +1,13 @@
+\begin{table}
+\caption{Grokking vs width (weight decay 1.0, 50% data)}
+\label{tab:width}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+d_model & n_runs & n_grokked & t_mem_median & t_grok_mean & t_grok_std & delay_mean & delay_std & delay_median & final_test_acc_mean & budget \\
+\midrule
+32 & 3 & 0 & 29700.000000 & -- & -- & -- & -- & -- & 0.017000 & 30000 \\
+64 & 3 & 3 & 29200.000000 & 29400.000000 & 346.410000 & 0.000000 & 0.000000 & 0.000000 & 1.000000 & 30000 \\
+128 & 3 & 2 & 30000.000000 & 30000.000000 & 0.000000 & 0.000000 & 0.000000 & 0.000000 & 0.851000 & 30000 \\
+\bottomrule
+\end{tabular}
+\end{table}

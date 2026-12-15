@@ -1,0 +1,12 @@
+\begin{table}
+\caption{MPS non-determinism: same seed re-run vs different seeds}
+\label{tab:determinism}
+\begin{tabular}{lrrlrrr}
+\toprule
+comparison & n_runs & n_grokked & t_grok_values & t_grok_mean & t_grok_std & t_grok_range \\
+\midrule
+same seed, 3 re-runs & 3 & 3 & 12400, 11300, 26700 & 16800.000000 & 8591.275000 & 15400.000000 \\
+3 different seeds & 3 & 3 & 12100, 11000, 15900 & 13000.000000 & 2570.992000 & 4900.000000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,30 @@
+name: train_fraction/frac_0.3
+seed: 3
+repeat: 0
+task:
+  modulus: 97
+  train_frac: 0.3
+  split_mode: unordered
+  val_share_of_heldout: 0.5
+model:
+  n_layers: 2
+  d_model: 64
+  n_heads: 4
+  d_mlp: 256
+regularizer:
+  type: weight_decay
+  strength: 1.0
+optim:
+  lr: 0.001
+  beta1: 0.9
+  beta2: 0.98
+  eps: 1.0e-08
+train:
+  steps: 30000
+  eval_every: 50
+  checkpoint_every: 2000
+  log_every: 1000
+metrics:
+  grok_threshold: 0.95
+  mem_threshold: 0.99
+device: auto

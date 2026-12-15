@@ -1,0 +1,12 @@
+# Stage "controls": MPS non-determinism. The same seed run three times (repeat 0, 1, 2).
+# Within-seed spread of t_grok is compared with the between-seed spread of
+# regularizers/wd_1.0 seeds 0-2. `repeat` does not change training; it only makes
+# each re-run a distinct run.
+block: determinism
+stage: controls
+description: Baseline seed 0 repeated 3 times to measure run-to-run spread on one seed.
+seeds: [0]
+repeats: [0, 1, 2]
+common: {}
+variants:
+  - {name: baseline_seed0, override: {}}

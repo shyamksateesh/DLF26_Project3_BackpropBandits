@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Training checkpoints are large and regenerable; per-run metrics/summaries are kept.
+results/**/checkpoint.pt
+results/**/*.pt
+*.pt
+
+# Scratch / OS
+.DS_Store
+results/_scratch/
+
+# Local planning notes
+REPORT_OUTLINE.md
