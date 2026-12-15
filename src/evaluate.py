@@ -186,8 +186,8 @@ def summarise_events(steps, train_acc, val_acc, grok_threshold: float = 0.95,
     5-eval (250-step) centred rolling median. It exists because full-batch Adam produces
     isolated single-eval loss spikes (train accuracy briefly falls to ~0.1-0.2 and
     recovers within 50 steps), and one such spike late in training resets any
-    "stays above threshold until the end" rule. Which rule is primary is a team decision
-    recorded in PROPOSAL.md; both are always computed.
+    "stays above threshold until the end" rule. The report uses the smoothed rule
+    (see PROPOSAL.md); both are always computed.
     """
     steps = list(steps)
     if smoothing_window:

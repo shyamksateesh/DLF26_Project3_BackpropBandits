@@ -1,6 +1,6 @@
 # NOTES — literature and method in plain language
 
-Status: Phase 1 literature pass (2026-12-07). The notes on the three core papers are based on
+Literature pass: 2026-12-07. The notes on the three core papers are based on
 the full text of their arXiv HTML versions. Venues were checked on
 the ICLR website: Nanda et al. and Omnigrok appeared at ICLR 2023, Kumar et al. at ICLR 2024 and
 Prieto et al. at ICLR 2025. Power et al. is cited as an arXiv preprint.
@@ -278,7 +278,7 @@ loss is exactly 0 (Prieto et al. 2025).
 - **"Moves first":** the median lead over the validation onset is > 0 and the bootstrap 95% CI
   excludes 0.
 
-### Event rules and loss spikes (found in Phase 3; primary rule: `median5`, decided 2026-12-08)
+### Event rules and loss spikes (found in the first test runs; primary rule: `median5`, decided 2026-12-08)
 Full-batch Adam produces isolated loss spikes. For one evaluation, train accuracy can fall to
 ~0.1–0.2, and it recovers within 50 steps. These are probably what Thilak et al. call the
 "slingshot". A single spike late in training resets any "stays above threshold until the end"

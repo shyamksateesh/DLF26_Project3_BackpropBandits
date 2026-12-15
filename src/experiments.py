@@ -37,7 +37,7 @@ STAGE_FILES = {
 STAGE_FILES["all"] = (STAGE_FILES["pilot"] + STAGE_FILES["main"] + STAGE_FILES["ablation"]
                       + STAGE_FILES["controls"])
 
-# Seconds per training step by model width, measured in the Phase 1 pilot on an M3 Pro (MPS)
+# Seconds per training step by model width, measured in an early pilot on an M3 Pro (MPS)
 # plus ~10% for evaluation and progress measures. Used for the launch estimate until real
 # runs exist; after that the estimate uses the median measured sec/step of completed runs.
 PILOT_SEC_PER_STEP = {32: 0.0090, 64: 0.0170, 128: 0.0350}

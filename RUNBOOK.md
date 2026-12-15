@@ -29,7 +29,7 @@ python -m src.analysis                             # writes figures/fig1_canonic
 ```
 - **Expected:** train accuracy reaches 1.0 within a few hundred steps. Validation stays near 1%
   for several thousand steps, then rises.
-- In Phase 3, seed 0 reached 29% val by step 12k, and seed 1 grokked at about step 9.7k. This
+- In early 12k-step test runs, seed 0 reached 29% val by step 12k, and seed 1 grokked at about step 9.7k. This
   is why the pilot runs to 18k.
 - If val accuracy has not left ~1% by step 18k, stop and investigate before step 3.
 

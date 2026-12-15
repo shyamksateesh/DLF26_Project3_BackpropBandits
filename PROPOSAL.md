@@ -1,7 +1,7 @@
 # PROPOSAL — Is weight decay necessary for grokking, and can we see it coming?
 
 CS-GY 6953 Deep Learning, Project 3, Fall 2026. Status: **finalised 2026-12-07 with four amendments** (see "Amendments" at the end). The design was
-written before any project code. The pilot numbers below come from a throwaway script, `pilot/pilot_grokking.py`, and its logs are in `pilot/`.
+written before any project code. The pilot numbers below come from a short exploratory script that came before `src/` and is not part of this repository.
 
 ## Research question (one sentence)
 
@@ -42,7 +42,7 @@ On a+b mod 97, a matched comparison varies only the regulariser. Does each regul
 
 This is the full Power-style shape. Memorisation is done by step 1k. Validation stays at chance or
 below until ~5k, then rises to 99% by 10k. In this pilot, "val" means all held-out pairs; there is
-no test split yet. Raw log: `pilot/pilot_d64_seed0.json`.
+no test split yet.
 
 - **Provisional grokking steps.** Both baseline seeds grokked. The steps below use our
   sustained-95% definition but are computed only within each short pilot window, with evaluation every 100
@@ -53,7 +53,7 @@ no test split yet. Raw log: `pilot/pilot_d64_seed0.json`.
   | 0 | step 200 | **10,800** | step 11,400 | 1.000 |
   | 1 | step 200 | **8,600** | step 12,000 | 1.000 |
 
-  Sustained-95% means val accuracy reaches 95% and stays there. Seed 1 log: `pilot/pilot_d64_seed1.json`.
+  Sustained-95% means val accuracy reaches 95% and stays there.
 - **Train accuracy can drop after it first reaches 99%.** Seed 1 later fell to 0.93 at step 1k.
   These look like the transient loss spikes seen in Thilak et al. (2022). So t_mem should be
   defined as a sustained crossing too. We define t_mem = first step at which train acc ≥ 99% and
@@ -72,8 +72,8 @@ Two engineering observations from the pilot:
    step 1k was 0.9996 in one run and 0.934 in the other. The seed fixes initialisation and split,
    but not the exact path. This is one more reason the headline results need several seeds.
 2. **Initial loss is 4.73, not ln 97 = 4.575.** The default output-layer initialisation gives
-   non-uniform logits. Phase 3 will either shrink the readout initialisation or assert with a
-   stated tolerance. We will decide this in Phase 3 and document it.
+   non-uniform logits. We will either shrink the readout initialisation or assert with a
+   stated tolerance, and document the choice (see "Correction" below).
 
 ## What prior work already did, and how the angle is adjusted
 
@@ -283,15 +283,15 @@ env. We added four amendments and one correction:
 
 The readout initialisation is unchanged.
 
-## Open decision found in Phase 3: loss spikes versus the "sustained" rules
+## Open decision after the first test runs: loss spikes versus the "sustained" rules
 
 **What we saw.** Full-batch AdamW produces isolated, single-evaluation loss spikes. In the
-Phase 3 pilot (seed 0, 12k steps), train accuracy fell from 1.00 to between 0.12 and 0.97 at
+first test run (seed 0, 12k steps), train accuracy fell from 1.00 to between 0.12 and 0.97 at
 8 separate evaluations after memorisation, and recovered within 50 steps each time. Validation
 accuracy dipped at the same moments.
 
 **Consequences:**
-- **t_mem is already broken in that pilot.** "Train accuracy ≥ 99% and stays there" gives
+- **t_mem is already broken in that run.** "Train accuracy ≥ 99% and stays there" gives
   t_mem = 11,650. Under the first-crossing reading it is 150.
 - **The pre-registered grokking step is exposed to the same failure.** A single spike after
   grokking would push t_grok to the step after that spike.

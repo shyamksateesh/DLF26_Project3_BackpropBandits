@@ -33,7 +33,6 @@ plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "
 
 def save(fig, name):
     fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", pad_inches=0.02)
-    fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
 

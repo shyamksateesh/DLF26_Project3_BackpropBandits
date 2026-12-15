@@ -7,7 +7,7 @@ Any figure whose runs do not exist yet is skipped with a "not yet run" message. 
 here ever invents or interpolates data. Figures go to figures/ as PNG (200 dpi) and PDF.
 Tables go to figures/tables/ as Markdown and LaTeX.
 
-Pre-registered analysis rules (PROPOSAL.md, approved 2026-12-07) used below:
+Pre-registered analysis rules (PROPOSAL.md, fixed 2026-12-07) used below:
   * grokking step: val acc >= 95% and stays there to the end; otherwise "did not grok"
   * memorisation step: train acc >= 99% and stays there to the end
   * delay = t_grok - t_mem

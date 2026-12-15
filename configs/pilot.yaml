@@ -1,5 +1,5 @@
 # Stage "pilot": a ~5-minute slice that shows the whole phenomenon once.
-# Baseline config, one seed, 18k steps. In Phase 3, seed 0 had not grokked by 12k
+# Baseline config, one seed, 18k steps. In early test runs, seed 0 had not grokked by 12k
 # (val acc 0.29 at 12k) while seed 1 grokked at ~9.7k, so 12k was too short to be sure of
 # seeing the jump; 18k (~4.6 min on the M3 Pro) leaves headroom.
 block: pilot

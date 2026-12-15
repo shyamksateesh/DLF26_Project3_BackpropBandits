@@ -150,10 +150,9 @@ tests/        68 tests (split, model, metrics, events, training loop, resume, ha
 notebooks/    walkthrough.ipynb (+ the script that builds it)
 results/runs/<block>/<variant>/seed<S>/   config.yaml, metrics.csv, summary.json per run
 figures/      generated figures (PNG 200 dpi + PDF) and tables (Markdown + LaTeX)
-pilot/        Phase 1 throwaway pilot script and logs; Phase 3 verification runs
 report/       report.pdf and its LaTeX source, the script for its figures, and the mirror-pair check
 NOTES.md      literature, method in plain language, deviations
-PROPOSAL.md   pre-registered design, amendments, open decisions
+PROPOSAL.md   pre-registered design, amendments, and how the event rule was decided
 RUNBOOK.md    exact commands, in order, with timings
 ```
 
